@@ -1,4 +1,4 @@
-# OA Lite for 1e FRPG, v0.1.8
+# OA Lite for 1e FRPG, v0.1.9
 
 An optional add-on for the 1e FRPG system for Foundry VTT (system 0.48.0 or later, Foundry V14), for use in any campaign. It adds the OA races and classes on the character sheet, martial arts, OA proficiencies, shukenja and wu jen spells, OA weapons, armor and equipment priced in standard coins, magic items and monsters. It leaves out the Eastern Lands setting, the family, honor and society rules, OA's own money and the running-the-game chapters. Turn the module on or off in Manage Modules.
 

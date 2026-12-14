@@ -188,12 +188,17 @@ function topHTML(actor, flags, needs, compName) {
   return `<div class="combat-top">${styleBox}${kiBox}</div>${manBox}<div class="combat-top">${slotBox}${rulesBox}</div>`;
 }
 
-/** True when the character has an OA race or at least one OA class (OA, or an add-on class whose source is OA or Dragon). */
+/** True when the character has an OA race or at least one OA class (OA, or an add-on class marked as OA, such as the OA Dragon ones). */
 export function usesOA(actor) {
   const s = actor.system ?? {};
   if (OA_RACE_KEYS.includes(s.details?.race)) return true;
   const all = game.frpg1e?.api?.CLASSES ?? {};
-  return (s.classInfo ?? []).some(c => CLASSES[c.key] || /^(OA|Dragon #)/.test(c.def?.source ?? all[c.key]?.source ?? ""));
+  // OA classes, and add-on classes marked as OA (the OA Dragon ones); other Dragon magazine classes are not OA
+  const OA_ADDON = ["genin", "geisya", "sumotoriWieck", "sumotoriCarpenter", "piaoShih"];
+  return (s.classInfo ?? []).some(c => {
+    const def = c.def ?? all[c.key] ?? {};
+    return CLASSES[c.key] || def.oa === true || OA_ADDON.includes(c.key) || /^OA\b/.test(def.source ?? "");
+  });
 }
 
 export function renderOATab(app, element) {
